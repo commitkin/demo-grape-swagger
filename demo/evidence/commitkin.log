@@ -1,0 +1,422 @@
+Grape #2774 and grape-swagger #982 | July 2026 development-branch test helper
+Original base      927feecf7e1a68dd5215c79aa7f1aba28287e2ed
+Original change    4b086380903b011609921a129d8cc9ebd9a404c5 (same tree as b9f6e8dca0577d83188eb5ba32f9a4be8bd3d8d7)
+Consumer source    76dd115eaa1a229ec63520f7bb9aeb1b501d115e
+Consumer demo      6b6a427e1a569f6fbe041fcb6e2f972bb17f162f
+Demo base          f97fa2e29332887008053587c24f46341ac4dacf
+Demo PR head       56d0536a3ce367f4da26f0f2c0a503b230ac0363
+Demo test merge    f8a6f48d8255d5fd1a3341268f8d62f17f84153b (same tree as demo PR head)
+Image              ruby:3.4.8-bookworm@sha256:414d93f64867bcb587aefa61cb77141a2464f0bb9cff30a05044c6341c0a9450
+Command            bundle exec rspec --require ./demo/provenance.rb spec/lib/operation_id_spec.rb spec/lib/move_params_spec.rb
+Two unchanged spec files, reconstructed lockfile, loaded-source verification via demo/provenance.rb.
+The version 4.0.0 identifies both development builds. This does not establish a released gem or application failure.
+
+Production Commitkin App 2043789 | check 151655325983 | new regression
+https://github.com/commitkin/demo-grape/pull/1/checks?check_run_id=151655325983
+Comparison 01a2749a-bb9b-7878-8827-ce2ab4d0132c
+Execution 01a2749a-bbb3-7dd3-a095-b6ed1d0c1d3b | consumer Actions run 49290198081
+Selected runner and RSpec output. Workflow prefixes, setup logs, timings, example progress and trailing whitespace omitted.
+The numbered failures include all 15 diagnostics on each attempt.
+
+=== Base ===
+COMMITKIN_BUNDLE {"installed":"04a602a371bce818352b2b40a9d72d2ded543b578d8d5644d04541f98552ec4c","dependencies":"7ad9e66e164d8c58721b699f0796d794d5b190067609684327407c8118a147ea","artifact":"04a602a371bce818352b2b40a9d72d2ded543b578d8d5644d04541f98552ec4c"}
+COMMITKIN_TEST_START
+
+Randomized with seed 40834
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Bundler 2.6.9
+Grape 4.0.0 at /tmp/commitkin-gem-20261214-1-8ri4fq/gems/grape-4.0.0
+installed gem SHA256 04a602a371bce818352b2b40a9d72d2ded543b578d8d5644d04541f98552ec4c
+Route#initialize /tmp/commitkin-gem-20261214-1-8ri4fq/gems/grape-4.0.0/lib/grape/router/route.rb:15 SHA256 2af887445bbe5984e2f577e0b2818147b458dcfcc2fdb9968af4394fc121a859
+Gemfile.lock SHA256 d2678df7abcbbc60b74bb59570944428d503953c06ba953a4fc9aabdc17660af
+40 examples, 0 failures
+
+=== Proposed merge ===
+COMMITKIN_BUNDLE {"installed":"a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b","dependencies":"7ad9e66e164d8c58721b699f0796d794d5b190067609684327407c8118a147ea","artifact":"a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b"}
+COMMITKIN_TEST_START
+
+Randomized with seed 40834
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Bundler 2.6.9
+Grape 4.0.0 at /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0
+installed gem SHA256 a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b
+Route#initialize /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15 SHA256 cfb31c0f53b0cba63ab7be44a2b0eb71edcf882b98d13eb0d1c45757ba32ce9c
+Gemfile.lock SHA256 d2678df7abcbbc60b74bb59570944428d503953c06ba953a4fc9aabdc17660af
+Failures:
+
+  1) GrapeSwagger::DocMethods::MoveParams parent_definition_of_params POST
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/move_params_spec.rb:100:in 'block (4 levels) in <top (required)>'
+     # ./spec/lib/move_params_spec.rb:103:in 'block (4 levels) in <top (required)>'
+
+  2) GrapeSwagger::DocMethods::MoveParams parent_definition_of_params POST with a nickname
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/move_params_spec.rb:100:in 'block (4 levels) in <top (required)>'
+     # ./spec/lib/move_params_spec.rb:117:in 'block (5 levels) in <top (required)>'
+
+  3) GrapeSwagger::DocMethods::MoveParams parent_definition_of_params PUT
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/move_params_spec.rb:131:in 'block (4 levels) in <top (required)>'
+     # ./spec/lib/move_params_spec.rb:134:in 'block (4 levels) in <top (required)>'
+
+  4) GrapeSwagger::DocMethods::MoveParams parent_definition_of_params PUT with a nickname
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/move_params_spec.rb:131:in 'block (4 levels) in <top (required)>'
+     # ./spec/lib/move_params_spec.rb:149:in 'block (5 levels) in <top (required)>'
+
+  5) GrapeSwagger::DocMethods::OperationId build :get
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:24:in 'block (4 levels) in <top (required)>'
+
+  6) GrapeSwagger::DocMethods::OperationId build path given GET with path bar/foo
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:36:in 'block (4 levels) in <top (required)>'
+
+  7) GrapeSwagger::DocMethods::OperationId build path given GET with path /simple_test/bar-foo{id}
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:48:in 'block (4 levels) in <top (required)>'
+
+  8) GrapeSwagger::DocMethods::OperationId build path given GET with path bar/foo{id}
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:39:in 'block (4 levels) in <top (required)>'
+
+  9) GrapeSwagger::DocMethods::OperationId build path given GET with path /foo
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:33:in 'block (4 levels) in <top (required)>'
+
+  10) GrapeSwagger::DocMethods::OperationId build path given GET with path /bar_foo{id}
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:42:in 'block (4 levels) in <top (required)>'
+
+  11) GrapeSwagger::DocMethods::OperationId build path given GET with path /bar-foo{id}
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:45:in 'block (4 levels) in <top (required)>'
+
+  12) GrapeSwagger::DocMethods::OperationId build path given GET path with optional format
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:51:in 'block (4 levels) in <top (required)>'
+
+  13) GrapeSwagger::DocMethods::OperationId build path given GET with path foo
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:30:in 'block (4 levels) in <top (required)>'
+
+  14) GrapeSwagger::DocMethods::OperationId build get
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:20:in 'block (4 levels) in <top (required)>'
+
+  15) GrapeSwagger::DocMethods::OperationId build GET
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-3lw9pg/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:16:in 'block (4 levels) in <top (required)>'
+
+40 examples, 15 failures
+rspec ./spec/lib/move_params_spec.rb:102 # GrapeSwagger::DocMethods::MoveParams parent_definition_of_params POST
+rspec ./spec/lib/move_params_spec.rb:116 # GrapeSwagger::DocMethods::MoveParams parent_definition_of_params POST with a nickname
+rspec ./spec/lib/move_params_spec.rb:133 # GrapeSwagger::DocMethods::MoveParams parent_definition_of_params PUT
+rspec ./spec/lib/move_params_spec.rb:148 # GrapeSwagger::DocMethods::MoveParams parent_definition_of_params PUT with a nickname
+rspec ./spec/lib/operation_id_spec.rb:24 # GrapeSwagger::DocMethods::OperationId build :get
+rspec ./spec/lib/operation_id_spec.rb:35 # GrapeSwagger::DocMethods::OperationId build path given GET with path bar/foo
+rspec ./spec/lib/operation_id_spec.rb:47 # GrapeSwagger::DocMethods::OperationId build path given GET with path /simple_test/bar-foo{id}
+rspec ./spec/lib/operation_id_spec.rb:38 # GrapeSwagger::DocMethods::OperationId build path given GET with path bar/foo{id}
+rspec ./spec/lib/operation_id_spec.rb:32 # GrapeSwagger::DocMethods::OperationId build path given GET with path /foo
+rspec ./spec/lib/operation_id_spec.rb:41 # GrapeSwagger::DocMethods::OperationId build path given GET with path /bar_foo{id}
+rspec ./spec/lib/operation_id_spec.rb:44 # GrapeSwagger::DocMethods::OperationId build path given GET with path /bar-foo{id}
+rspec ./spec/lib/operation_id_spec.rb:50 # GrapeSwagger::DocMethods::OperationId build path given GET path with optional format
+rspec ./spec/lib/operation_id_spec.rb:29 # GrapeSwagger::DocMethods::OperationId build path given GET with path foo
+rspec ./spec/lib/operation_id_spec.rb:20 # GrapeSwagger::DocMethods::OperationId build get
+rspec ./spec/lib/operation_id_spec.rb:16 # GrapeSwagger::DocMethods::OperationId build GET
+
+=== Proposed merge retry ===
+COMMITKIN_BUNDLE {"installed":"a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b","dependencies":"7ad9e66e164d8c58721b699f0796d794d5b190067609684327407c8118a147ea","artifact":"a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b"}
+COMMITKIN_TEST_START
+
+Randomized with seed 40834
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Bundler 2.6.9
+Grape 4.0.0 at /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0
+installed gem SHA256 a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b
+Route#initialize /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15 SHA256 cfb31c0f53b0cba63ab7be44a2b0eb71edcf882b98d13eb0d1c45757ba32ce9c
+Gemfile.lock SHA256 d2678df7abcbbc60b74bb59570944428d503953c06ba953a4fc9aabdc17660af
+Failures:
+
+  1) GrapeSwagger::DocMethods::MoveParams parent_definition_of_params POST
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/move_params_spec.rb:100:in 'block (4 levels) in <top (required)>'
+     # ./spec/lib/move_params_spec.rb:103:in 'block (4 levels) in <top (required)>'
+
+  2) GrapeSwagger::DocMethods::MoveParams parent_definition_of_params POST with a nickname
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/move_params_spec.rb:100:in 'block (4 levels) in <top (required)>'
+     # ./spec/lib/move_params_spec.rb:117:in 'block (5 levels) in <top (required)>'
+
+  3) GrapeSwagger::DocMethods::MoveParams parent_definition_of_params PUT
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/move_params_spec.rb:131:in 'block (4 levels) in <top (required)>'
+     # ./spec/lib/move_params_spec.rb:134:in 'block (4 levels) in <top (required)>'
+
+  4) GrapeSwagger::DocMethods::MoveParams parent_definition_of_params PUT with a nickname
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/move_params_spec.rb:131:in 'block (4 levels) in <top (required)>'
+     # ./spec/lib/move_params_spec.rb:149:in 'block (5 levels) in <top (required)>'
+
+  5) GrapeSwagger::DocMethods::OperationId build :get
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:24:in 'block (4 levels) in <top (required)>'
+
+  6) GrapeSwagger::DocMethods::OperationId build path given GET with path bar/foo
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:36:in 'block (4 levels) in <top (required)>'
+
+  7) GrapeSwagger::DocMethods::OperationId build path given GET with path /simple_test/bar-foo{id}
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:48:in 'block (4 levels) in <top (required)>'
+
+  8) GrapeSwagger::DocMethods::OperationId build path given GET with path bar/foo{id}
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:39:in 'block (4 levels) in <top (required)>'
+
+  9) GrapeSwagger::DocMethods::OperationId build path given GET with path /foo
+     Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+     ArgumentError:
+       missing keyword: :forward_match
+     # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+     # ./spec/support/route_helper.rb:15:in 'Class#new'
+     # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+     # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+     # ./spec/lib/operation_id_spec.rb:33:in 'block (4 levels) in <top (required)>'
+
+  10) GrapeSwagger::DocMethods::OperationId build path given GET with path /bar_foo{id}
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:42:in 'block (4 levels) in <top (required)>'
+
+  11) GrapeSwagger::DocMethods::OperationId build path given GET with path /bar-foo{id}
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:45:in 'block (4 levels) in <top (required)>'
+
+  12) GrapeSwagger::DocMethods::OperationId build path given GET path with optional format
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:51:in 'block (4 levels) in <top (required)>'
+
+  13) GrapeSwagger::DocMethods::OperationId build path given GET with path foo
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:30:in 'block (4 levels) in <top (required)>'
+
+  14) GrapeSwagger::DocMethods::OperationId build get
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:20:in 'block (4 levels) in <top (required)>'
+
+  15) GrapeSwagger::DocMethods::OperationId build GET
+      Failure/Error: Grape::Router::Route.new(nil, method, pattern_obj, options)
+
+      ArgumentError:
+        missing keyword: :forward_match
+      # /tmp/commitkin-gem-20261214-1-ugd94c/gems/grape-4.0.0/lib/grape/router/route.rb:15:in 'initialize'
+      # ./spec/support/route_helper.rb:15:in 'Class#new'
+      # ./spec/support/route_helper.rb:15:in 'RouteHelper.build'
+      # ./spec/lib/operation_id_spec.rb:12:in 'block (3 levels) in <top (required)>'
+      # ./spec/lib/operation_id_spec.rb:16:in 'block (4 levels) in <top (required)>'
+
+40 examples, 15 failures
+rspec ./spec/lib/move_params_spec.rb:102 # GrapeSwagger::DocMethods::MoveParams parent_definition_of_params POST
+rspec ./spec/lib/move_params_spec.rb:116 # GrapeSwagger::DocMethods::MoveParams parent_definition_of_params POST with a nickname
+rspec ./spec/lib/move_params_spec.rb:133 # GrapeSwagger::DocMethods::MoveParams parent_definition_of_params PUT
+rspec ./spec/lib/move_params_spec.rb:148 # GrapeSwagger::DocMethods::MoveParams parent_definition_of_params PUT with a nickname
+rspec ./spec/lib/operation_id_spec.rb:24 # GrapeSwagger::DocMethods::OperationId build :get
+rspec ./spec/lib/operation_id_spec.rb:35 # GrapeSwagger::DocMethods::OperationId build path given GET with path bar/foo
+rspec ./spec/lib/operation_id_spec.rb:47 # GrapeSwagger::DocMethods::OperationId build path given GET with path /simple_test/bar-foo{id}
+rspec ./spec/lib/operation_id_spec.rb:38 # GrapeSwagger::DocMethods::OperationId build path given GET with path bar/foo{id}
+rspec ./spec/lib/operation_id_spec.rb:32 # GrapeSwagger::DocMethods::OperationId build path given GET with path /foo
+rspec ./spec/lib/operation_id_spec.rb:41 # GrapeSwagger::DocMethods::OperationId build path given GET with path /bar_foo{id}
+rspec ./spec/lib/operation_id_spec.rb:44 # GrapeSwagger::DocMethods::OperationId build path given GET with path /bar-foo{id}
+rspec ./spec/lib/operation_id_spec.rb:50 # GrapeSwagger::DocMethods::OperationId build path given GET path with optional format
+rspec ./spec/lib/operation_id_spec.rb:29 # GrapeSwagger::DocMethods::OperationId build path given GET with path foo
+rspec ./spec/lib/operation_id_spec.rb:20 # GrapeSwagger::DocMethods::OperationId build get
+rspec ./spec/lib/operation_id_spec.rb:16 # GrapeSwagger::DocMethods::OperationId build GET

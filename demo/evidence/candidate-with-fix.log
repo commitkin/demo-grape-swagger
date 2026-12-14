@@ -1,0 +1,59 @@
+Grape #2774 and grape-swagger #982 | July 2026 development-branch test helper
+Original base      927feecf7e1a68dd5215c79aa7f1aba28287e2ed
+Original change    4b086380903b011609921a129d8cc9ebd9a404c5 (same tree as b9f6e8dca0577d83188eb5ba32f9a4be8bd3d8d7)
+Consumer source    76dd115eaa1a229ec63520f7bb9aeb1b501d115e
+Consumer demo      6b6a427e1a569f6fbe041fcb6e2f972bb17f162f
+Demo base          f97fa2e29332887008053587c24f46341ac4dacf
+Demo PR head       56d0536a3ce367f4da26f0f2c0a503b230ac0363
+Demo test merge    f8a6f48d8255d5fd1a3341268f8d62f17f84153b (same tree as demo PR head)
+Image              ruby:3.4.8-bookworm@sha256:414d93f64867bcb587aefa61cb77141a2464f0bb9cff30a05044c6341c0a9450
+Command            bundle exec rspec --require ./demo/provenance.rb spec/lib/operation_id_spec.rb spec/lib/move_params_spec.rb
+Two unchanged spec files, reconstructed lockfile, loaded-source verification via demo/provenance.rb.
+The version 4.0.0 identifies both development builds. This does not establish a released gem or application failure.
+
+Separate local control | Linux amd64 container, no network | exit 0
+The candidate .gem archive SHA256 matches both production failures. The pinned image, lockfile, command,
+seed and loaded Route source match. Local dependencies were installed separately, so the installed-tree
+digest differs from Actions. It stayed fixed across all four local runs.
+Only the constructor call from grape-swagger aee6aa08e7cf012d4d512c9aec742182788503b6 was applied.
+Kept format: nil, still required on this revision. No version gate, endpoint changes or other fixes.
+The following patch and RSpec output come from the local control. Overall timing and example progress omitted.
+
+diff --git a/spec/support/route_helper.rb b/spec/support/route_helper.rb
+index 28f806f..95baba3 100644
+--- a/spec/support/route_helper.rb
++++ b/spec/support/route_helper.rb
+@@ -12,7 +12,7 @@ module RouteHelper
+         version: nil,
+         requirements: options.fetch(:requirements, {})
+       )
+-      Grape::Router::Route.new(nil, method, pattern_obj, options)
++      Grape::Router::Route.new(nil, method, pattern_obj, options, forward_match: options.fetch(:forward_match, false))
+     elsif GrapeVersion.satisfy?('>= 2.3.0')
+       Grape::Router::Route.new(method, origin || pattern, pattern, options)
+     else
+
+Local base | 40 examples, 0 failures
+Local head | 40 examples, 15 failures
+Local retry | 40 examples, 15 failures
+Local control | 40 examples, 0 failures
+
+COMMITKIN_BUNDLE {"installed":"a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b","dependencies":"a1bd1c73dc66404961908a3e3a68f09cb2e14ef38bc8d757d109e0323a8546b7","artifact":"a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b"}
+COMMITKIN_TEST_START
+
+Randomized with seed 40834
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Bundler 2.6.9
+Grape 4.0.0 at /tmp/commitkin-gem-20261214-1-j9q4fq/gems/grape-4.0.0
+installed gem SHA256 a97b1a8c0168f718e6ad89e23f9f6fc4a5119434c3938ec95f9b16152e9d259b
+Route#initialize /tmp/commitkin-gem-20261214-1-j9q4fq/gems/grape-4.0.0/lib/grape/router/route.rb:15 SHA256 cfb31c0f53b0cba63ab7be44a2b0eb71edcf882b98d13eb0d1c45757ba32ce9c
+Gemfile.lock SHA256 d2678df7abcbbc60b74bb59570944428d503953c06ba953a4fc9aabdc17660af
+Top 2 slowest example groups:
+  GrapeSwagger::DocMethods::MoveParams
+    0.002 seconds average (0.05413 seconds / 27 examples) ./spec/lib/move_params_spec.rb:5
+  GrapeSwagger::DocMethods::OperationId
+    0.00107 seconds average (0.01392 seconds / 13 examples) ./spec/lib/operation_id_spec.rb:5
+
+40 examples, 0 failures
+
+Randomized with seed 40834
