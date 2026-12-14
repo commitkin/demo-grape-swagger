@@ -1,0 +1,4 @@
+--color
+--profile
+--format documentation
+--require 'spec_helper'
